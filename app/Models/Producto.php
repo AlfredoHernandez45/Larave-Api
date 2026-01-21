@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class Producto extends Model
 {
     use HasFactory;
-    protected $fillable = ['nombre', 'descripcion', 'imagen','modelo'];
+    protected $fillable = ['nombre', 'descripcion', 'imagen', 'modelo', 'latitude', 'longitude'];
 }

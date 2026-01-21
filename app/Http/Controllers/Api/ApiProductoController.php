@@ -46,7 +46,9 @@ class ApiProductoController extends Controller
         $request->validate([
 			'nombre' => 'required',
 			'descripcion' => 'required',
-			'imagen' => 'required|image|mimes:jpeg,png,jpg'
+			'imagen' => 'required|image|mimes:jpeg,png,jpg',
+			'latitude' => 'nullable|numeric',
+			'longitude' => 'nullable|numeric'
 		]);
 
         // Obtiene toda la valicación
