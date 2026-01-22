@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\ApiProductoController;
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\DownloadController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -28,3 +29,8 @@ Route::get('descargaIMG/{id}', [DownloadController::class, 'downloadimage']);
 
 //ruta de descarga de modelo
 Route::get('descargaMODELO/{id}', [DownloadController::class, 'downloadmodelo']);
+
+// Rutas de autenticación
+Route::post('register', [AuthController::class, 'register']);
+Route::post('login', [AuthController::class, 'login']);
+Route::middleware('auth:sanctum')->post('logout', [AuthController::class, 'logout']);
