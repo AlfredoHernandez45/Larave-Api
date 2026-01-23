@@ -11,46 +11,44 @@ import { Router } from '@angular/router';
   standalone: true,
   imports: [CommonModule, FormsModule],
   template: `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex justify-between items-center mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">Administrar Modelos</h1>
-        <button (click)="showForm.set(true)" class="bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-indigo-700 transition-shadow shadow-md">
+    <div class="max-w-7xl mx-auto px-4 px-8 py-12">
+      <div class="flex justify-between items-center mb-12">
+        <h1 class="text-3xl" style="font-weight: 800;">Administrar Modelos</h1>
+        <button (click)="showForm.set(true)" class="btn-primary">
           Añadir Nuevo Modelo
         </button>
       </div>
 
       <!-- Formulario para añadir/editar -->
-      <div *ngIf="showForm()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-8 relative max-h-[90vh] overflow-y-auto">
-          <button (click)="closeForm()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
-          </button>
+      <div *ngIf="showForm()" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 100; display: flex; align-items: center; justify-center; padding: 1rem;">
+        <div class="card" style="max-width: 42rem; width: 100%; padding: 2rem; position: relative; max-height: 90vh; overflow-y: auto;">
+          <button (click)="closeForm()" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #9ca3af;">&times;</button>
           
-          <h2 class="text-2xl font-bold mb-6 italic text-gray-800">{{ editingId ? 'Editar Modelo' : 'Nuevo Modelo AR' }}</h2>
+          <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">{{ editingId ? 'Editar Modelo' : 'Nuevo Modelo AR' }}</h2>
           
-          <form (submit)="onSubmit()" class="space-y-4">
+          <form (submit)="onSubmit()" style="display: flex; flex-direction: column; gap: 1rem;">
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
-              <input type="text" [(ngModel)]="currentProduct.nombre" name="nombre" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
+              <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem;">Nombre</label>
+              <input type="text" [(ngModel)]="currentProduct.nombre" name="nombre" required class="form-input">
             </div>
             <div>
-              <label class="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
-              <textarea [(ngModel)]="currentProduct.descripcion" name="descripcion" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none h-24"></textarea>
+              <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem;">Descripción</label>
+              <textarea [(ngModel)]="currentProduct.descripcion" name="descripcion" required class="form-input" style="height: 6rem; resize: vertical;"></textarea>
             </div>
-            <div class="grid grid-cols-2 gap-4">
+            <div style="display: grid; grid-template-cols: 1fr 1fr; gap: 1rem;">
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Imagen (JPG/PNG)</label>
-                <input type="file" (change)="onFileChange($event, 'image')" accept="image/*" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem;">Imagen (JPG/PNG)</label>
+                <input type="file" (change)="onFileChange($event, 'image')" accept="image/*" style="font-size: 0.75rem;">
               </div>
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">Modelo 3D (.glb)</label>
-                <input type="file" (change)="onFileChange($event, 'model')" accept=".glb" class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100">
+                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem;">Modelo 3D (.glb)</label>
+                <input type="file" (change)="onFileChange($event, 'model')" accept=".glb" style="font-size: 0.75rem;">
               </div>
             </div>
             
-            <div class="pt-4 flex justify-end space-x-3">
-              <button type="button" (click)="closeForm()" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 font-medium">Cancelar</button>
-              <button type="submit" [disabled]="loading()" class="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 shadow-md font-medium disabled:opacity-50">
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem;">
+              <button type="button" (click)="closeForm()" style="padding: 0.5rem 1.5rem; background: white; border: 1px solid #d1d5db; border-radius: 0.5rem; cursor: pointer;">Cancelar</button>
+              <button type="submit" [disabled]="loading()" class="btn-primary">
                 {{ loading() ? 'Guardando...' : 'Guardar Modelo' }}
               </button>
             </div>
@@ -59,33 +57,29 @@ import { Router } from '@angular/router';
       </div>
 
       <!-- Lista de modelos -->
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <table class="min-w-full divide-y divide-gray-200">
-          <thead class="bg-gray-50">
+      <div class="card" style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <thead style="background: #f9fafb;">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Modelo</th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Descripción</th>
-              <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Acciones</th>
+              <th style="padding: 1rem; border-bottom: 1px solid #e5e7eb; font-size: 0.75rem; text-transform: uppercase; color: #6b7280;">Modelo</th>
+              <th style="padding: 1rem; border-bottom: 1px solid #e5e7eb; font-size: 0.75rem; text-transform: uppercase; color: #6b7280;">Descripción</th>
+              <th style="padding: 1rem; border-bottom: 1px solid #e5e7eb; font-size: 0.75rem; text-transform: uppercase; color: #6b7280; text-align: right;">Acciones</th>
             </tr>
           </thead>
-          <tbody class="bg-white divide-y divide-gray-200">
-            <tr *ngFor="let p of products()">
-              <td class="px-6 py-4 whitespace-nowrap">
-                <div class="flex items-center">
-                  <div class="h-10 w-10 flex-shrink-0 bg-gray-100 rounded-lg overflow-hidden border border-gray-200">
-                    <img [src]="p.imagen" alt="" class="h-full w-full object-cover">
-                  </div>
-                  <div class="ml-4">
-                    <div class="text-sm font-medium text-gray-900">{{ p.nombre }}</div>
-                  </div>
+          <tbody>
+            <tr *ngFor="let p of products()" style="border-bottom: 1px solid #f3f4f6;">
+              <td style="padding: 1rem; display: flex; align-items: center; gap: 1rem;">
+                <div style="width: 2.5rem; height: 2.5rem; background: #f3f4f6; border-radius: 0.5rem; overflow: hidden; border: 1px solid #e5e7eb;">
+                  <img [src]="p.imagen" alt="" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
+                <span style="font-weight: 600;">{{ p.nombre }}</span>
               </td>
-              <td class="px-6 py-4">
-                <div class="text-sm text-gray-500 line-clamp-1 max-w-xs">{{ p.descripcion }}</div>
+              <td style="padding: 1rem; color: #4b5563; font-size: 0.875rem;">
+                <div style="max-width: 20rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ p.descripcion }}</div>
               </td>
-              <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                <button (click)="onEdit(p)" class="text-indigo-600 hover:text-indigo-900 mr-4">Editar</button>
-                <button (click)="onDelete(p.id!)" class="text-red-600 hover:text-red-900">Eliminar</button>
+              <td style="padding: 1rem; text-align: right;">
+                <button (click)="onEdit(p)" class="nav-link" style="padding: 0; font-size: 0.875rem; font-weight: 600;">Editar</button>
+                <button (click)="onDelete(p.id!)" style="color: #ef4444; border: none; background: none; cursor: pointer; margin-left: 1rem; font-size: 0.875rem; font-weight: 600;">Eliminar</button>
               </td>
             </tr>
           </tbody>

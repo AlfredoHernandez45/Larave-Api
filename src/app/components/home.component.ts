@@ -8,36 +8,35 @@ import { Product } from '@app/models/product.model';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="max-w-7xl mx-auto px-4 px-8 py-12">
       <div class="text-center mb-12">
-        <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl">
-          Visualiza Modelos 3D en <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Realidad Aumentada</span>
+        <h1 class="text-4xl">
+          Visualiza Modelos 3D en <span class="logo-text">Realidad Aumentada</span>
         </h1>
         <p class="mt-4 text-xl text-gray-600 max-w-2xl mx-auto">
           Explora nuestra colección de modelos e interactúa con ellos en tu entorno.
         </p>
       </div>
 
-      <div *ngIf="loading()" class="flex justify-center py-20">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+      <div *ngIf="loading()" class="flex justify-center" style="padding: 5rem 0;">
+        <div class="animate-spin"></div>
       </div>
 
-      <div *ngIf="!loading() && products().length === 0" class="text-center py-20 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200">
-        <p class="text-gray-500 text-lg text-center">No hay modelos disponibles todavía.</p>
+      <div *ngIf="!loading() && products().length === 0" class="text-center" style="padding: 5rem 0; background: #f9fafb; border-radius: 1rem; border: 2px dashed #e5e7eb;">
+        <p class="text-gray-600 text-xl">No hay modelos disponibles todavía.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div *ngFor="let product of products()" class="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 flex flex-col">
-          <div class="h-64 overflow-hidden bg-gray-100 relative">
-            <img [src]="product.imagen" [alt]="product.nombre" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-            <div class="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors"></div>
+      <div class="products-grid">
+        <div *ngFor="let product of products()" class="card">
+          <div class="card-img-container">
+            <img [src]="product.imagen" [alt]="product.nombre" class="card-img">
           </div>
-          <div class="p-6 flex-grow">
-            <h3 class="text-xl font-bold text-gray-900 mb-2">{{ product.nombre }}</h3>
-            <p class="text-gray-600 line-clamp-2 text-sm mb-4">{{ product.descripcion }}</p>
-            <div class="flex items-center justify-between mt-auto">
-              <span class="text-xs text-gray-400">Modelo AR disponible</span>
-              <a [href]="product.modelo" target="_blank" class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-lg font-semibold hover:bg-indigo-100 transition-colors">
+          <div class="card-content">
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem;">{{ product.nombre }}</h3>
+            <p class="text-gray-600" style="font-size: 0.875rem; margin-bottom: 1rem; height: 3rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">{{ product.descripcion }}</p>
+            <div class="flex justify-between items-center" style="margin-top: auto;">
+              <span style="font-size: 0.75rem; color: #9ca3af;">Modelo AR disponible</span>
+              <a [href]="product.modelo" target="_blank" class="btn-primary" style="font-size: 0.875rem;">
                 Ver Modelo
               </a>
             </div>

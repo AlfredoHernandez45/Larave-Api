@@ -9,44 +9,33 @@ import { AuthService } from '@app/services/auth.service';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink],
   template: `
-    <div class="min-h-[calc(100vh-64px)] flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-2xl shadow-xl border border-gray-100">
-        <div>
-          <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Bienvenido de nuevo</h2>
-          <p class="mt-2 text-center text-sm text-gray-600">
-            O <a routerLink="/register" class="font-medium text-indigo-600 hover:text-indigo-500">crea una cuenta nueva</a>
+    <div class="flex items-center justify-center py-12 px-4" style="min-height: calc(100vh - 64px); background-color: #f9fafb;">
+      <div class="card" style="max-width: 28rem; width: 100%; padding: 2.5rem;">
+        <div class="text-center">
+          <h2 style="font-size: 1.875rem; font-weight: 800; margin-bottom: 0.5rem;">Bienvenido de nuevo</h2>
+          <p style="font-size: 0.875rem; color: #4b5563;">
+            O <a routerLink="/register" class="nav-link" style="display:inline; padding:0; font-weight: 600;">crea una cuenta nueva</a>
           </p>
         </div>
         
-        <form class="mt-8 space-y-6" (submit)="onSubmit()">
-          <div class="rounded-md shadow-sm -space-y-px">
+        <form style="margin-top: 2rem;" (submit)="onSubmit()">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
             <div>
-              <label for="email-address" class="sr-only">Email</label>
-              <input id="email-address" name="email" type="email" autocomplete="email" required [(ngModel)]="email"
-                class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Correo electrónico">
+              <label class="sr-only">Email</label>
+              <input name="email" type="email" required [(ngModel)]="email" class="form-input" placeholder="Correo electrónico">
             </div>
             <div>
-              <label for="password" class="sr-only">Contraseña</label>
-              <input id="password" name="password" type="password" autocomplete="current-password" required [(ngModel)]="password"
-                class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm"
-                placeholder="Contraseña">
+              <label class="sr-only">Contraseña</label>
+              <input name="password" type="password" required [(ngModel)]="password" class="form-input" placeholder="Contraseña">
             </div>
           </div>
 
-          <div *ngIf="error()" class="text-red-500 text-sm text-center bg-red-50 p-3 rounded-lg border border-red-100 italic">
+          <div *ngIf="error()" style="margin-top: 1rem; color: #ef4444; font-size: 0.875rem; text-align: center; background: #fef2f2; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #fee2e2; font-style: italic;">
             {{ error() }}
           </div>
 
-          <div>
-            <button type="submit" [disabled]="loading()"
-              class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50 transition-all shadow-md">
-              <span *ngIf="loading()" class="absolute left-0 inset-y-0 flex items-center pl-3">
-                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-              </span>
+          <div style="margin-top: 1.5rem;">
+            <button type="submit" [disabled]="loading()" class="btn-primary" style="width: 100%;">
               {{ loading() ? 'Iniciando sesión...' : 'Iniciar Sesión' }}
             </button>
           </div>
