@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProductService } from '../services/product.service';
-import { Product } from '../models/product.model';
+import { ProductService } from '@app/services/product.service';
+import { Product } from '@app/models/product.model';
 
 @Component({
   selector: 'app-home',

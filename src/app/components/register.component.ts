@@ -2,13 +2,13 @@ import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { AuthService } from '@app/services/auth.service';
 
 @Component({
-    selector: 'app-register',
-    standalone: true,
-    imports: [CommonModule, FormsModule, RouterLink],
-    template: `
+  selector: 'app-register',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  template: `
     <div class="min-h-[calc(100vh-64px)] flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-2xl shadow-xl border border-gray-100">
         <div>
@@ -56,28 +56,28 @@ import { AuthService } from '../services/auth.service';
   `
 })
 export class RegisterComponent {
-    private authService = inject(AuthService);
-    private router = inject(Router);
+  public authService = inject(AuthService);
+  private router = inject(Router);
 
-    name = '';
-    email = '';
-    password = '';
-    loading = signal(false);
-    error = signal<string | null>(null);
+  name = '';
+  email = '';
+  password = '';
+  loading = signal(false);
+  error = signal<string | null>(null);
 
-    async onSubmit() {
-        this.loading.set(true);
-        this.error.set(null);
+  async onSubmit() {
+    this.loading.set(true);
+    this.error.set(null);
 
-        const { error } = await this.authService.signUp(this.email, this.password, this.name);
+    const { error } = await this.authService.signUp(this.email, this.password, this.name);
 
-        if (error) {
-            this.error.set(error.message);
-            this.loading.set(false);
-        } else {
-            // Supabase sends a confirmation email by default
-            alert('Registro exitoso. Revisa tu correo para confirmar tu cuenta.');
-            this.router.navigate(['/login']);
-        }
+    if (error) {
+      this.error.set(error.message);
+      this.loading.set(false);
+    } else {
+      // Supabase sends a confirmation email by default
+      alert('Registro exitoso. Revisa tu correo para confirmar tu cuenta.');
+      this.router.navigate(['/login']);
     }
+  }
 }

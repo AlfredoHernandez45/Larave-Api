@@ -1,9 +1,9 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ProductService } from '../services/product.service';
-import { Product } from '../models/product.model';
-import { AuthService } from '../services/auth.service';
+import { ProductService } from '@app/services/product.service';
+import { Product } from '@app/models/product.model';
+import { AuthService } from '@app/services/auth.service';
 import { Router } from '@angular/router';
 
 @Component({
