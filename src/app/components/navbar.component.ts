@@ -1,13 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../services/auth.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
-    selector: 'app-navbar',
-    standalone: true,
-    imports: [RouterLink, RouterLinkActive, CommonModule],
-    template: `
+  selector: 'app-navbar',
+  standalone: true,
+  imports: [RouterLink, RouterLinkActive, CommonModule],
+  template: `
     <nav class="bg-white/80 backdrop-blur-md border-b border-gray-100 sticky top-0 z-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -46,9 +46,9 @@ import { CommonModule } from '@angular/common';
   `
 })
 export class NavbarComponent {
-    authService = inject(AuthService);
+  public authService = inject(AuthService);
 
-    async logout() {
-        await this.authService.signOut();
-    }
+  async logout() {
+    await this.authService.signOut();
+  }
 }

@@ -1,13 +1,13 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProductService } from '../../services/product.service';
-import { Product } from '../../models/product.model';
+import { ProductService } from '../services/product.service';
+import { Product } from '../models/product.model';
 
 @Component({
-    selector: 'app-home',
-    standalone: true,
-    imports: [CommonModule],
-    template: `
+  selector: 'app-home',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="text-center mb-12">
         <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl">
@@ -48,18 +48,18 @@ import { Product } from '../../models/product.model';
   `
 })
 export class HomeComponent implements OnInit {
-    private productService = inject(ProductService);
-    products = signal<Product[]>([]);
-    loading = signal(true);
+  private productService = inject(ProductService);
+  products = signal<Product[]>([]);
+  loading = signal(true);
 
-    async ngOnInit() {
-        try {
-            const { data, error } = await this.productService.getProducts();
-            if (data) {
-                this.products.set(data);
-            }
-        } finally {
-            this.loading.set(false);
-        }
+  async ngOnInit() {
+    try {
+      const { data, error } = await this.productService.getProducts();
+      if (data) {
+        this.products.set(data);
+      }
+    } finally {
+      this.loading.set(false);
     }
+  }
 }

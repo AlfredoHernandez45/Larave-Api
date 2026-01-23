@@ -7,10 +7,10 @@ import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
 
 @Component({
-    selector: 'app-admin',
-    standalone: true,
-    imports: [CommonModule, FormsModule],
-    template: `
+  selector: 'app-admin',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  template: `
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="flex justify-between items-center mb-8">
         <h1 class="text-3xl font-bold text-gray-900">Administrar Modelos</h1>
@@ -95,75 +95,75 @@ import { Router } from '@angular/router';
   `
 })
 export class AdminComponent implements OnInit {
-    private productService = inject(ProductService);
-    private authService = inject(AuthService);
-    private router = inject(Router);
+  public productService = inject(ProductService);
+  public authService = inject(AuthService);
+  public router = inject(Router);
 
-    products = signal<Product[]>([]);
-    showForm = signal(false);
-    loading = signal(false);
-    editingId: number | null = null;
+  products = signal<Product[]>([]);
+  showForm = signal(false);
+  loading = signal(false);
+  editingId: number | null = null;
 
-    currentProduct: Product = this.resetProduct();
-    selectedImg: File | null = null;
-    selectedModel: File | null = null;
+  currentProduct: Product = this.resetProduct();
+  selectedImg: File | null = null;
+  selectedModel: File | null = null;
 
-    async ngOnInit() {
-        if (!this.authService.isAuthenticated) {
-            this.router.navigate(['/login']);
-            return;
-        }
-        await this.loadProducts();
+  async ngOnInit() {
+    if (!this.authService.isAuthenticated) {
+      this.router.navigate(['/login']);
+      return;
     }
+    await this.loadProducts();
+  }
 
-    async loadProducts() {
-        const { data } = await this.productService.getProducts();
-        if (data) this.products.set(data);
-    }
+  async loadProducts() {
+    const { data } = await this.productService.getProducts();
+    if (data) this.products.set(data);
+  }
 
-    onFileChange(event: any, type: 'image' | 'model') {
-        const file = event.target.files[0];
-        if (type === 'image') this.selectedImg = file;
-        else this.selectedModel = file;
-    }
+  onFileChange(event: any, type: 'image' | 'model') {
+    const file = event.target.files[0];
+    if (type === 'image') this.selectedImg = file;
+    else this.selectedModel = file;
+  }
 
-    onEdit(product: Product) {
-        this.editingId = product.id!;
-        this.currentProduct = { ...product };
-        this.showForm.set(true);
-    }
+  onEdit(product: Product) {
+    this.editingId = product.id!;
+    this.currentProduct = { ...product };
+    this.showForm.set(true);
+  }
 
-    async onDelete(id: number) {
-        if (confirm('¿Estás seguro de eliminar este modelo?')) {
-            await this.productService.deleteProduct(id);
-            await this.loadProducts();
-        }
+  async onDelete(id: number) {
+    if (confirm('¿Estás seguro de eliminar este modelo?')) {
+      await this.productService.deleteProduct(id);
+      await this.loadProducts();
     }
+  }
 
-    async onSubmit() {
-        this.loading.set(true);
-        try {
-            if (this.editingId) {
-                await this.productService.updateProduct(this.editingId, this.currentProduct);
-            } else {
-                await this.productService.createProduct(this.currentProduct, this.selectedImg!, this.selectedModel!);
-            }
-            this.closeForm();
-            await this.loadProducts();
-        } finally {
-            this.loading.set(false);
-        }
+  async onSubmit() {
+    this.loading.set(true);
+    try {
+      if (this.editingId) {
+        await this.productService.updateProduct(this.editingId, this.currentProduct);
+      } else {
+        await this.productService.createProduct(this.currentProduct, this.selectedImg!, this.selectedModel!);
+      }
+      this.closeForm();
+      await this.loadProducts();
+    } finally {
+      this.loading.set(false);
     }
+  }
 
-    closeForm() {
-        this.showForm.set(false);
-        this.editingId = null;
-        this.currentProduct = this.resetProduct();
-        this.selectedImg = null;
-        this.selectedModel = null;
-    }
+  closeForm() {
+    this.showForm.set(false);
+    this.editingId = null;
+    this.currentProduct = this.resetProduct();
+    this.selectedImg = null;
+    this.selectedModel = null;
+  }
 
-    private resetProduct(): Product {
-        return { nombre: '', descripcion: '', imagen: '', modelo: '' };
-    }
+  private resetProduct(): Product {
+    return { nombre: '', descripcion: '', imagen: '', modelo: '' };
+  }
 }
