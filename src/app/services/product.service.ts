@@ -31,14 +31,19 @@ export class ProductService {
     }
 
     async createProduct(product: Product, imageFile?: File, modelFile?: File) {
-        let imageUrl = product.imagen;
-        let modelUrl = product.modelo;
+        let imageUrl = '';
+        let modelUrl = '';
 
         if (imageFile) {
             const fileName = `${Date.now()}_${imageFile.name}`;
-            const { data, error } = await this.supabase.storage
+            const { data, error: uploadError } = await this.supabase.storage
                 .from('images')
                 .upload(fileName, imageFile);
+
+            if (uploadError) {
+                console.error('Error uploading image:', uploadError);
+                throw uploadError;
+            }
 
             if (data) {
                 imageUrl = this.supabase.storage.from('images').getPublicUrl(fileName).data.publicUrl;
@@ -47,19 +52,36 @@ export class ProductService {
 
         if (modelFile) {
             const fileName = `${Date.now()}_${modelFile.name}`;
-            const { data, error } = await this.supabase.storage
+            const { data, error: uploadError } = await this.supabase.storage
                 .from('models')
                 .upload(fileName, modelFile);
+
+            if (uploadError) {
+                console.error('Error uploading model:', uploadError);
+                throw uploadError;
+            }
 
             if (data) {
                 modelUrl = this.supabase.storage.from('models').getPublicUrl(fileName).data.publicUrl;
             }
         }
 
+        const productToInsert = {
+            nombre: product.nombre,
+            descripcion: product.descripcion,
+            imagen: imageUrl,
+            modelo: modelUrl
+        };
+
         const { data, error } = await this.supabase
             .from('productos')
-            .insert([{ ...product, imagen: imageUrl, modelo: modelUrl }])
+            .insert([productToInsert])
             .select();
+
+        if (error) {
+            console.error('Error inserting product:', error);
+            throw error;
+        }
 
         return { data, error };
     }

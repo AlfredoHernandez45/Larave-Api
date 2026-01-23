@@ -137,6 +137,11 @@ export class AdminComponent implements OnInit {
   async onSubmit() {
     this.loading.set(true);
     try {
+      if (!this.editingId && (!this.selectedImg || !this.selectedModel)) {
+        alert('Por favor selecciona tanto una imagen como un modelo 3D.');
+        return;
+      }
+
       if (this.editingId) {
         await this.productService.updateProduct(this.editingId, this.currentProduct);
       } else {
@@ -144,6 +149,9 @@ export class AdminComponent implements OnInit {
       }
       this.closeForm();
       await this.loadProducts();
+    } catch (err: any) {
+      console.error('Error detallado:', err);
+      alert('Error al guardar: ' + (err.message || 'Error desconocido'));
     } finally {
       this.loading.set(false);
     }
