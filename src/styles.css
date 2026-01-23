@@ -1,6 +1,8 @@
 @import "tailwindcss";
-@source "./app/**/*.ts";
-@source "./app/**/*.html";
+
+body {
+    border: 10px solid red !important;
+}
 
 
 /* You can add global styles to this file, and also import other style files */
