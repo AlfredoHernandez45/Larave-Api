@@ -1,0 +1,16 @@
+Task List: Laravel to Angular + Supabase Migration
+ Architecture Design
+ Map Laravel Routes to Supabase SDK calls
+ Define Supabase Auth strategy (Replace Sanctum)
+ Plan Storage migration (Laravel Storage -> Supabase Storage buckets)
+ Angular Project Setup
+ Create new Angular workspace (angular-app)
+ Install switft-cli or similar if needed? No, just @supabase/supabase-js
+Configure Tailwind CSS
+ Implementation
+ Auth: Implement Login/Register using Supabase Auth
+ Products: Implement CRUD using Supabase Client
+ Storage: Implement Image/Model upload & download using Supabase Storage
+ Verification
+ Verify functionality matches original API
+ Test Vercel Deployment
